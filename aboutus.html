@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us — SafaiSathi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Base and Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: url('Images/BG1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #cafc6c; /* vibrant green-yellow */
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(30, 90, 0, 0.55);
+      z-index: -1;
+    }
+
+    /* Floating leaves */
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: -50px;
+      width: 36px;
+      height: 36px;
+      background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 1px rgba(0, 100, 0, 0.4));
+    }
+
+    .leaf:nth-child(1) {
+      left: 14%;
+      animation-duration: 12s;
+    }
+
+    .leaf:nth-child(2) {
+      left: 47%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+    .leaf:nth-child(3) {
+      left: 73%;
+      animation-duration: 11s;
+      animation-delay: 5s;
+      width: 26px;
+      height: 26px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Container styling */
+    .container {
+      max-width: 900px;
+      margin: 5rem auto 7rem auto;
+      background: rgba(0, 40, 0, 0.75);
+      border-radius: 28px;
+      padding: 3rem 3rem 3.5rem 3rem;
+      box-shadow:
+        0 0 60px rgba(50, 140, 0, 0.95),
+        inset 0 0 40px rgba(255 255 255 / 0.4);
+      backdrop-filter: saturate(180%) blur(24px);
+      user-select: none;
+      animation: fadeInUp 1.8s ease forwards;
+      letter-spacing: 0.03rem;
+      font-size: 1.18rem;
+      color: #cafc6c;
+      position: relative;
+      padding-bottom: 5rem; /* space for fixed button */
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #d7ff84;
+      text-shadow: 0 0 30px #a1c645, 0 0 55px #d6f687;
+      margin-bottom: 1.6rem;
+      user-select: text;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2.3rem;
+      margin-top: 3.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      max-width: 770px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #defdbf;
+      cursor: auto;
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(20, 60, 0, 0.6);
+    }
+
+    .video-container {
+      margin-top: 3rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    .video-container video {
+      border-radius: 18px;
+      box-shadow: 0 15px 70px rgba(81, 160, 25, 0.85);
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      outline: none;
+    }
+
+    .video-container video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 22px 100px rgba(85, 193, 33, 0.95);
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.7rem;
+      justify-content: center;
+      margin-top: 3.5rem;
+      user-select: none;
+    }
+
+    .gallery img {
+      max-width: 320px;
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(90, 180, 20, 0.9);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 24px 80px rgba(110, 220, 35, 1);
+    }
+
+    /* Back to Home button */
+    .back-home-btn {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: linear-gradient(45deg, #8cd820 0%, #bbe237 100%);
+      color: #1c3305;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: none;
+      padding: 0.75rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 6px 30px rgba(155, 237, 44, 0.85);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+      outline: none;
+      z-index: 2000;
+    }
+
+    .back-home-btn:hover,
+    .back-home-btn:focus {
+      background: linear-gradient(45deg, #a3f62c 0%, #d4ff62 100%);
+      box-shadow: 0 10px 40px rgba(123, 210, 12, 1);
+      transform: scale(1.1);
+      outline: none;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 35px 15px rgba(154, 237, 45, 0.75);
+      }
+
+      100% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 3.5rem 1rem 6rem;
+        padding: 2.5rem 1.5rem;
+      }
+
+      .gallery img {
+        max-width: 90vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <main class="container" role="main" aria-label="About SafaiSathi">
+    <h1>About SafaiSathi</h1>
+    <p>
+      SafaiSathi is a community-driven platform aimed at empowering citizens to report and track waste
+      efficiently in their neighborhoods. We strive to make urban and rural areas cleaner using verified
+      human reports coupled with technology to monitor and resolve waste issues effectively.
+    </p>
+    <p>
+      Our platform enables a human-verified waste reporting system that promotes accountability and action
+      from local authorities and citizens alike. We believe that a cleaner environment results in healthier
+      communities and a brighter future.
+    </p>
+
+    <h2>What We Provide</h2>
+    <p>
+      - A seamless mobile and web interface to report waste in real-time.<br />
+      - Verified tracking of reports to ensure timely cleanup.<br />
+      - Awareness materials and community engagement through videos and articles.<br />
+      - Analytics and reports helping policymakers understand waste patterns.<br />
+      - Collaboration with local waste management for impactful solutions.
+    </p>
+
+    <div class="video-container" aria-label="Informative video about SafaiSathi">
+      <video controls preload="metadata" width="560" height="315" title="SafaiSathi Introduction"
+        aria-label="SafaiSathi Introduction Video">
+        <source src="Videos/SaafSafai.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <h2>Community Activities</h2>
+
+    <div class="gallery" aria-label="Images of SafaiSathi community activities and waste management">
+      <img src="Images/cc.jpg" alt="Community cleaning activity" />
+      <img src="Images/2.jpg" alt="Group volunteers cleaning park" />
+      <img src="Images/ws3.jpg" alt="Waste segregation bins in community" />
+      <img src="Images/3.jpg" alt="Awareness campaign on waste management" />
+    </div>
+  </main>
+
+  <button class="back-home-btn" aria-label="Back to Home" onclick="window.location.href='home.html'">Back to Home</button>
+</body>
+
+</html>
+
+
+

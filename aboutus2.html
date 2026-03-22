@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us — SafaiSathi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Base and Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: url('Images/BG1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #e0f3ab;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(30, 120, 0, 0.4);
+      z-index: -1;
+    }
+
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: -50px;
+      width: 36px;
+      height: 36px;
+      background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 1px rgba(0, 100, 0, 0.4));
+    }
+
+    .leaf:nth-child(1) {
+      left: 14%;
+      animation-duration: 12s;
+      animation-delay: 0s;
+      width: 30px;
+      height: 30px;
+    }
+
+    .leaf:nth-child(2) {
+      left: 47%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+    .leaf:nth-child(3) {
+      left: 73%;
+      animation-duration: 11s;
+      animation-delay: 5s;
+      width: 26px;
+      height: 26px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    main.container {
+      max-width: 900px;
+      margin: 5rem auto 7rem auto;
+      background: linear-gradient(135deg,
+          rgba(70, 160, 8, 0.85) 0%,
+          rgba(124, 197, 22, 0.65) 100%);
+      border-radius: 28px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 0 50px 8px rgba(50, 140, 0, 0.6);
+      backdrop-filter: saturate(180%) blur(24px);
+      user-select: none;
+      animation: fadeInUp 1.8s ease forwards;
+      font-size: 1.2rem;
+      line-height: 1.85;
+      color: #d2f3a3;
+      letter-spacing: 0.04rem;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #d8ff7a;
+      text-shadow: 0 0 30px #b1e55d, 0 0 50px #cafe70;
+      margin-bottom: 1.5rem;
+      user-select: text;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #e4f8a3;
+      cursor: text;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(38, 73, 5, 0.7);
+    }
+
+    .video-container {
+      margin-top: 3rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    .video-container video {
+      border-radius: 18px;
+      box-shadow: 0 15px 70px rgba(54, 122, 9, 0.85);
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      outline: none;
+    }
+
+    .video-container video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 22px 100px rgba(69, 168, 10, 0.95);
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.6rem;
+      justify-content: center;
+      margin-top: 3.5rem;
+      user-select: none;
+    }
+
+    .gallery img {
+      max-width: 320px;
+      border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(83, 173, 30, 0.85);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 22px 70px rgba(90, 205, 15, 1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main.container {
+        margin: 3rem 1rem 6rem;
+        padding: 2.5rem 2rem;
+      }
+
+      .gallery img {
+        max-width: 86vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <main class="container" role="main" aria-label="About SafaiSathi">
+    <h1>About SafaiSathi</h1>
+    <p>
+      SafaiSathi is a community-driven platform aimed at empowering citizens to report and track waste
+      efficiently in their neighborhoods. We strive to make urban and rural areas cleaner using verified
+      human reports coupled with technology to monitor and resolve waste issues effectively.
+    </p>
+    <p>
+      Our platform enables a human-verified waste reporting system that promotes accountability and action
+      from local authorities and citizens alike. We believe that a cleaner environment results in healthier
+      communities and a brighter future.
+    </p>
+
+    <h2>What We Provide</h2>
+    <p>
+      - A seamless mobile and web interface to report waste in real-time.<br />
+      - Verified tracking of reports to ensure timely cleanup.<br />
+      - Awareness materials and community engagement through videos and articles.<br />
+      - Analytics and reports helping policymakers understand waste patterns.<br />
+      - Collaboration with local waste management for impactful solutions.
+    </p>
+
+    <div class="video-container" aria-label="Informative video about SafaiSathi">
+      <video controls preload="metadata" width="560" height="315" title="SafaiSathi Introduction" aria-label="SafaiSathi Introduction Video">
+        <source src="Videos/SaafSafai.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <h2>Community Activities</h2>
+
+    <div class="gallery" aria-label="Images of SafaiSathi community activities and waste management">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+        alt="Community cleaning activity" />
+      <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=80"
+        alt="Group volunteers cleaning park" />
+      <img src="Images/ws.jpg"
+        alt="Waste segregation bins in community" />
+      <img src=""
+        alt="Awareness campaign on waste management" />
+    </div>
+  </main>
+</body>
+
+</html>
+
+

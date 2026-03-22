@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>SafaiSathi — GreenTrack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow-x: hidden;
+      background: url('Images/BG1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #f0f5f0;
+      position: relative;
+    }
+
+    /* Background blur overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(41, 173, 56, 0.16);
+      z-index: 0;
+    }
+
+    /* Floating leaves */
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+
+
+    .leaf:nth-child(1) {
+      left: 14%;
+      animation-duration: 12s;
+      animation-delay: 0s;
+      width: 30px;
+      height: 30px;
+    }
+
+    .leaf:nth-child(2) {
+      left: 47%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+    .leaf:nth-child(3) {
+      left: 73%;
+      animation-duration: 11s;
+      animation-delay: 5s;
+      width: 26px;
+      height: 26px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255 255 255 / 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 4px 18px rgb(41 173 56 / 0.25);
+      z-index: 10;
+      user-select: none;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .navbar-links a {
+      color: #2a6000;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+      white-space: nowrap;
+    }
+
+    .navbar-links a:hover,
+    .navbar-links a:focus {
+      background: linear-gradient(135deg, #6caf34, #aefd4f);
+      box-shadow: 0 8px 18px rgb(59 179 10 / 0.55);
+      color: #154100;
+      outline: none;
+    }
+
+    .navbar-title {
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: #1b4600;
+      letter-spacing: 3px;
+      user-select: none;
+      cursor: default;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      background: rgba(255 255 255 / 0.2);
+      border-radius: 35px;
+      max-width: 430px;
+      margin: 9rem auto 7rem auto;
+      padding: 3.2rem 3.5rem 3.5rem 3.5rem;
+      box-shadow:
+        inset 0 0 40px rgba(255 255 255 / 0.4),
+        0 10px 35px rgba(41 173 56 / 0.25);
+      backdrop-filter: saturate(180%) blur(26px);
+      animation: fadeInBox 1.5s ease forwards;
+      color: #f0f5f0;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid #aee67a;
+      user-select: none;
+    }
+
+    @keyframes fadeInBox {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .title {
+      font-size: 2.35rem;
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+      letter-spacing: 1.2px;
+      text-shadow: 0 0 17px #375c00, 0 0 23px #89c63d, 0 0 36px #a2cf49, 0 0 40px #bbe96f;
+    }
+
+    .subtitle {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #cdff7f;
+      
+      margin-bottom: 1.9rem;
+      letter-spacing: 0.55px;
+      text-shadow: 0 0 6px #2f5800;
+      animation: moralGlow 4s linear infinite alternate;
+    }
+
+    @keyframes moralGlow {
+      0% {
+        text-shadow:
+          0 0 6px #aadc63,
+          0 0 12px #e9fca6,
+          0 0 20px #bee884;
+      }
+
+      100% {
+        text-shadow:
+          0 0 12px #c0ee39,
+          0 0 16px #edff5e,
+          0 0 28px #d4f966;
+      }
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+      width: 100%;
+      padding: 0.83rem 1.1rem;
+      margin: 0.6rem 0 1.3rem 0;
+      border-radius: 22px;
+      background: rgba(255 255 255 / 0.45);
+      border: 2px solid #aad083;
+      box-shadow:
+        inset 2px 2px 6px rgba(255 255 255 / 0.75),
+        inset -2px -2px 3px rgba(0 0 0 / 0.1);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #2f490e;
+      transition: border-color 0.3s, background 0.35s;
+      outline-offset: 4px;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="email"]:focus {
+      background: rgba(255 255 255 / 0.7);
+      border-color: #a3d82e;
+      box-shadow:
+        0 0 8px 3px #ecff8a,
+        inset 2px 2px 7px rgba(255 255 255 / 0.9);
+      color: #1c3006;
+      outline: none;
+    }
+
+    .options-row {
+      font-size: 1.03rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.3rem;
+      color: #deffad;
+      user-select: none;
+    }
+
+    .options-row label {
+      cursor: pointer;
+    }
+
+    .options-row input[type="checkbox"] {
+      accent-color: #5bb611;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      cursor: pointer;
+      color: #cdff7f;
+      text-decoration: underline;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+      user-select: text;
+    }
+
+    .forgot-link:hover {
+      color: #f4ffab;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 32px;
+      border: none;
+      font-weight: 900;
+      font-size: 1.20rem;
+      color: #fff;
+      background: linear-gradient(145deg, #7fc705 0%, #a1f231 100%);
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgb(143 222 9 / 0.9);
+      transition: transform 0.25s, box-shadow 0.3s ease;
+      user-select: none;
+      position: relative;
+      z-index: 5;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 10px 30px rgb(151 252 0 / 1);
+      outline: none;
+    }
+
+    .switch-link {
+      display: block;
+      margin-top: 0.9rem;
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: #cffdb6;
+      text-decoration: underline;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.33s;
+      border: none;
+      background: none;
+      text-align: right;
+    }
+
+    .switch-link:hover {
+      color: #f8ffde;
+    }
+
+    footer.footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      background: rgba(31, 78, 0, 0.93);
+      backdrop-filter: saturate(200%) blur(16px);
+      box-shadow: 0 -4px 28px rgba(41, 173, 56, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      padding: 1.8rem 3rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #d4f1a4;
+      user-select: none;
+      align-items: center;
+      z-index: 10;
+      animation: footerGlow 5s ease-in-out infinite alternate;
+    }
+
+    .footer-section {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .footer-section.social a {
+      color: #ccfa81;
+      font-size: 1.55rem;
+      margin: 0 0.5rem;
+      transition: color 0.38s, transform 0.32s ease;
+    }
+
+    .footer-section.social a:hover {
+      color: #fff;
+      transform: scale(1.4) rotate(13deg);
+      filter: drop-shadow(0 0 8px #bada55);
+    }
+
+    .footer-section a {
+      color: #cffbaa;
+      text-decoration: none;
+      font-weight: 800;
+      margin: 0 0.5rem;
+      transition: color 0.35s, text-shadow 0.35s;
+    }
+
+    .footer-section a:hover {
+      color: #f0ffc3;
+      text-shadow: 0 0 4px #ccefa1;
+      text-decoration: underline;
+    }
+
+    .footer-section .copyright {
+      font-weight: 900;
+      letter-spacing: 0.62px;
+      user-select: none;
+      color: #e5ffc2;
+    }
+
+    @keyframes footerGlow {
+      0% {
+        box-shadow: 0 0 15px 8px rgba(41, 173, 56, 0.75);
+        background: rgba(31, 78, 0, 0.85);
+      }
+
+      100% {
+        box-shadow: 0 0 23px 15px rgba(64, 194, 44, 0.9);
+        background: rgba(21, 60, 0, 0.98);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        width: 92vw;
+        padding: 2rem;
+        margin-top: 7rem;
+      }
+
+      .navbar-links {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 1rem 1.4rem 1rem;
+      }
+
+      .navbar-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      .navbar-links a {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="navbar-title">SafaiSathi</div>
+    <div class="navbar-links" role="menu">
+      <a href="#" role="menuitem" tabindex="0">Home</a>
+      <a href="#" role="menuitem" tabindex="0">About Us</a>
+      <a href="#" role="menuitem" tabindex="0">Blog/News</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container" role="main" aria-labelledby="login-title">
+      <h1 id="login-title" class="title">SafaiSathi</h1>
+      <p class="subtitle">GreenTrack — Human-Verified Waste Reporting System</p>
+
+      <form id="loginForm" class="fade" aria-describedby="login-desc">
+        <input type="text" placeholder="Username or Email" autocomplete="username" required aria-label="Username or Email" />
+        <input type="password" placeholder="Password" autocomplete="current-password" required aria-label="Password" />
+        <div class="options-row">
+          <label><input type="checkbox" id="rememberMe" /> Remember Me</label>
+          <a href="fp.html" class="forgot-link" tabindex="0" role="link">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn" aria-label="Login">Login</button>
+        <button type="button" onclick="showRegister()" class="switch-link" aria-label="Switch to Register">New user? Register</button>
+      </form>
+
+      <form id="registerForm" style="display:none" class="fade" aria-describedby="register-desc">
+        <input type="text" placeholder="Username" autocomplete="username" required aria-label="Username" />
+        <input type="email" placeholder="Email" autocomplete="email" required aria-label="Email" />
+        <input type="password" placeholder="Password" autocomplete="new-password" required aria-label="Password" />
+        <button type="submit" class="btn" aria-label="Register">Register</button>
+        <button type="button" onclick="showLogin()" class="switch-link" aria-label="Switch to Login">Already have an account? Login</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-section social" aria-label="Contact us on social media">
+      <span>Contact Us:</span>
+      <a href="https://instagram.com/yourhandle" target="_blank" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://twitter.com/yourhandle" target="_blank" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+      <a href="https://facebook.com/yourhandle" target="_blank" title="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+      <a href="mailto:your@email.com" target="_blank" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </div>
+    <div class="footer-section copyright">&copy; 2025 SafaiSathi. All Rights Reserved.</div>
+    <div class="footer-section">
+      <a href="#" aria-label="Privacy Policy">Privacy Policy</a>
+      <a href="#" aria-label="Terms of Service">Terms of Service</a>
+    </div>
+  </footer>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    function showRegister() {
+      loginForm.style.display = "none";
+      registerForm.style.display = "";
+      registerForm.classList.add("fade");
+      loginForm.classList.remove("fade");
+    }
+
+    function showLogin() {
+      registerForm.style.display = "none";
+      loginForm.style.display = "";
+      loginForm.classList.add("fade");
+      registerForm.classList.remove("fade");
+    }
+  </script>
+</body>
+
+</html>

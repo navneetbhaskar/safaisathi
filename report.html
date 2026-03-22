@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Submit Waste Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto&display=swap" 
+    rel="stylesheet" 
+  />
+  <link 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" 
+    rel="stylesheet" 
+  />
+
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(120deg, #d6f2a0 25%, #aadb61 75%);
+      position: relative;
+      overflow-x: hidden;
+      color: #234a00;
+    }
+
+    /* Animated radial gradient background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(142,210,42,0.3), transparent 70%),
+        radial-gradient(circle at 75% 80%, rgba(194,237,75,0.35), transparent 70%);
+      animation: bgFlow 60s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes bgFlow {
+      0% {
+        background-position: 20% 30%, 75% 80%;
+      }
+      50% {
+        background-position: 22% 28%, 77% 82%;
+      }
+      100% {
+        background-position: 20% 30%, 75% 80%;
+      }
+    }
+
+    /* Floating leaves */
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: visible;
+    }
+    .leaf {
+      position: absolute;
+      bottom: -50px;
+      width: 36px;
+      height: 36px;
+      background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 2px rgba(29, 110, 6, 0.8));
+    }
+    .leaf:nth-child(1) { left: 15%; animation-duration: 15s; animation-delay: 0s; width: 28px; height: 28px;}
+    .leaf:nth-child(2) { left: 48%; animation-duration: 12s; animation-delay: 4s;}
+    .leaf:nth-child(3) { left: 70%; animation-duration: 17s; animation-delay: 3s; width: 30px; height: 30px;}
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7;}
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0;}
+    }
+
+    /* Main container */
+    .container-box {
+      background: rgba(255,255,255,0.9);
+      max-width: 480px;
+      margin: 3rem auto 4rem;
+      padding: 2.5rem 3rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 35px rgba(102,161,27,0.45);
+      user-select: none;
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: #4e7f19;
+      text-align: center;
+      margin-bottom: 1.7rem;
+      font-size: 1.85rem;
+      text-shadow: 0 0 14px #a5cf61;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: #5d881f;
+      border-bottom: 2px solid #d5f293;
+      padding-bottom: 7px;
+      margin-top: 2.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #3c6610;
+    }
+
+    input, select, textarea, button {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* Geolocation status */
+    .geolocation-status {
+      font-weight: 600;
+      color: #3b7a04;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Video element */
+    #videoElement {
+      width: 100%;
+      height: 260px;
+      background: #000;
+      margin-top: 10px;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 0 20px #6fb12a;
+      transition: box-shadow 0.3s ease;
+    }
+    #videoElement:hover {
+      box-shadow: 0 0 35px #9ddb52;
+    }
+
+    #photoCanvas {
+      max-width: 100%;
+      border: 3px solid #3e7b13;
+      margin-top: 10px;
+      border-radius: 8px;
+      display: none;
+      filter: drop-shadow(0 0 6px #8cc94d);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 0;
+      border-radius: 28px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #82b848, #a5e860);
+      color: #204001;
+      box-shadow: 0 0 20px #9be762;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover, .btn:focus {
+      box-shadow: 0 0 35px 20px #bbf97f;
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    .btn-outline-success {
+      color: #3b7a07;
+      border: 2px solid #a8db5a;
+      background: transparent;
+      width: 100%;
+      padding: 10px 0;
+      border-radius: 28px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    .btn-outline-success:hover {
+      background: #aadd5f;
+      color: #254200;
+      outline: none;
+      box-shadow: 0 0 20px #c2ef7f;
+    }
+
+    /* Back to Home button */
+    .back-home-btn {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: linear-gradient(45deg, #8cd820 0%, #bbe237 100%);
+      color: #1c3305;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: none;
+      padding: 0.75rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 6px 30px rgba(155, 237, 44, 0.85);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+      outline: none;
+      z-index: 2000;
+    }
+    .back-home-btn:hover,
+    .back-home-btn:focus {
+      background: linear-gradient(45deg, #a3f62c 0%, #d4ff62 100%);
+      box-shadow: 0 10px 40px rgba(123, 210, 12, 1);
+      transform: scale(1.1);
+      outline: none;
+    }
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 35px 15px rgba(154, 237, 45, 0.75);
+      }
+      100% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <div class="container">
+    <div class="container-box">
+      <h2><i class="fa-solid fa-file-invoice"></i> Submit Waste Report</h2>
+
+      <div class="section-title">
+        <i class="fa-solid fa-map-location-dot"></i> Location & Center Point
+      </div>
+
+      <label class="mb-2">Choose Center City</label>
+      <select class="form-select mb-3" id="centerCitySelect">
+        <option value="">-- Select Nearest Center City --</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Bengaluru">Bengaluru (Bangalore)</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Ahmedabad">Ahmedabad</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Surat">Surat</option>
+        <option value="Pune">Pune</option>
+        <option value="Jaipur">Jaipur</option>
+        <option value="Lucknow">Lucknow</option>
+        <option value="Kanpur">Kanpur</option>
+        <option value="Nagpur">Nagpur</option>
+        <option value="Indore">Indore</option>
+        <option value="Thane">Thane</option>
+        <option value="Bhopal">Bhopal</option>
+        <option value="Visakhapatnam">Visakhapatnam</option>
+        <option value="Patna">Patna</option>
+        <option value="Vadodara">Vadodara</option>
+        <option value="Ghaziabad">Ghaziabad</option>
+        <option value="Ludhiana">Ludhiana</option>
+        <option value="Agra">Agra</option>
+        <option value="Nashik">Nashik</option>
+        <option value="Faridabad">Faridabad</option>
+        <option value="Rajkot">Rajkot</option>
+        <option value="Roorkee">Roorkee</option>
+      </select>
+
+      <label class="mb-2">Exact Coordinates (Optional)</label>
+      <button type="button" class="btn btn-outline-success w-100" onclick="getGeoLocation()">
+        <i class="fa-solid fa-location-crosshairs"></i> <span id="geoButtonText">Get Current GPS Coordinates</span>
+      </button>
+      <p id="geoStatus" class="geolocation-status"></p>
+      <input type="hidden" id="latitude" name="latitude">
+      <input type="hidden" id="longitude" name="longitude">
+
+      <div id="map-placeholder" class="mt-3">
+        [Map Placeholder: Integrate actual map here using captured coordinates or selected city]
+      </div>
+
+      <hr>
+
+      <div class="section-title">
+        <i class="fa-solid fa-camera-retro"></i> Awareness & Waste Evidence
+      </div>
+
+      <label class="mt-2 fw-bold">1. Live Video Capture (Waste Evidence)</label>
+      <video id="videoElement" autoplay></video>
+      <canvas id="photoCanvas" width="640" height="480"></canvas>
+
+      <div class="d-flex justify-content-between gap-2 mt-2">
+        <button type="button" class="btn btn-warning w-50" id="startStopBtn" onclick="toggleCamera()">
+          <i class="fa-solid fa-video"></i> Start Camera
+        </button>
+        <button type="button" class="btn btn-danger w-50" id="capturePhotoBtn" style="display: none;"
+          onclick="capturePhoto()">
+          <i class="fa-solid fa-camera"></i> Capture Photo
+        </button>
+      </div>
+      <input type="hidden" id="photoData" name="photo_data">
+      <small class="form-text text-muted mt-2 d-block">The captured photo will serve as primary waste evidence.</small>
+
+      <label class="mt-4 fw-bold">2. Upload Additional Awareness Image (Optional)</label>
+      <input type="file" class="form-control" accept="image/*">
+
+      <label class="mt-3 fw-bold">3. Upload Awareness Video (Optional)</label>
+      <input type="file" class="form-control" accept="video/*">
+
+      <hr>
+
+      <div class="section-title">
+        <i class="fa-solid fa-user"></i> Reporter Details
+      </div>
+
+      <label>Full Name</label>
+      <input type="text" class="form-control mb-3" placeholder="Enter full name">
+
+      <label>Contact Number</label>
+      <input type="text" class="form-control mb-3" placeholder="Enter contact number">
+
+      <label>Are you aware of the problem? (Verifier check)</label>
+      <select class="form-select mb-3">
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <hr>
+
+      <div class="section-title">
+        <i class="fa-solid fa-dumpster"></i> Waste Description
+      </div>
+
+      <label>Waste Description</label>
+      <textarea class="form-control mb-3" rows="3"
+        placeholder="Describe the type of waste, volume, and exact location details"></textarea>
+
+      <button class="btn btn-primary w-100 py-2">
+        <i class="fa-solid fa-paper-plane"></i> Submit Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Back to Home Button -->
+  <button class="back-home-btn" aria-label="Back to Home" onclick="window.location.href='home.html'">
+    <i class="fa-solid fa-house"></i> Back to Home
+  </button>
+
+  <script>
+    // Geolocation Functions
+    function getGeoLocation() {
+      const status = document.getElementById('geoStatus');
+      const latInput = document.getElementById('latitude');
+      const lonInput = document.getElementById('longitude');
+      const geoButtonText = document.getElementById('geoButtonText');
+
+      if (!navigator.geolocation) {
+        status.innerHTML = '<span class="text-danger">Geolocation is not supported by your browser.</span>';
+        return;
+      }
+
+      geoButtonText.textContent = 'Locating...';
+      status.innerHTML = 'Requesting location permission...';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          latInput.value = lat;
+          lonInput.value = lon;
+          status.innerHTML = `<i class="fa-solid fa-check-circle text-success"></i> <strong>Captured:</strong> Lat: ${lat.toFixed(6)}°, Lon: ${lon.toFixed(6)}°`;
+          geoButtonText.textContent = 'Location Captured';
+        },
+        (error) => {
+          let errorMessage = 'An error occurred. Check browser settings.';
+          if (error.code === error.PERMISSION_DENIED) {
+            errorMessage = "Permission denied. Please enable location services.";
+          }
+          status.innerHTML = `<span class="text-danger"><i class="fa-solid fa-times-circle"></i> Error: ${errorMessage}</span>`;
+          geoButtonText.textContent = 'Try Again';
+        }
+      );
+    }
+
+    // Live Video Capture
+    const video = document.getElementById('videoElement');
+    const canvas = document.getElementById('photoCanvas');
+    const context = canvas.getContext('2d');
+    const startStopBtn = document.getElementById('startStopBtn');
+    const capturePhotoBtn = document.getElementById('capturePhotoBtn');
+    let currentStream = null;
+
+    function toggleCamera() {
+      if (currentStream) {
+        currentStream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+        currentStream = null;
+        startStopBtn.innerHTML = '<i class="fa-solid fa-video"></i> Start Camera';
+        capturePhotoBtn.style.display = 'none';
+        canvas.style.display = 'none';
+        video.style.display = 'block';
+        document.getElementById('photoData').value = '';
+      } else {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+            .then(stream => {
+              currentStream = stream;
+              video.srcObject = stream;
+              startStopBtn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop Camera';
+              capturePhotoBtn.style.display = 'inline-block';
+              video.style.display = 'block';
+              canvas.style.display = 'none';
+            })
+            .catch(err => {
+              alert('Error accessing camera: Please grant permission.');
+              console.error('Error accessing camera: ', err);
+              startStopBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Camera Failed';
+            });
+        } else {
+          alert('Your browser does not support live camera capture.');
+        }
+      }
+    }
+
+    function capturePhoto() {
+      if (!currentStream) return;
+
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const dataURL = canvas.toDataURL('image/jpeg', 0.9);
+      document.getElementById('photoData').value = dataURL;
+
+      video.style.display = 'none';
+      canvas.style.display = 'block';
+
+      currentStream.getTracks().forEach(track => track.stop());
+      currentStream = null;
+      startStopBtn.innerHTML = '<i class="fa-solid fa-video"></i> Re-take Photo';
+      capturePhotoBtn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
+

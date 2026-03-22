@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Forgot Password — SafaiSathi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and globals */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow-x: hidden;
+      background: url('Images/BG1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #f0f5f0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(41, 173, 56, 0.16);
+      z-index: 0;
+    }
+
+    /* Floating leaves */
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: -50px;
+      width: 36px;
+      height: 36px;
+      background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center / contain;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 1px rgba(0, 100, 0, 0.4));
+    }
+
+    .leaf:nth-child(1) {
+      left: 14%;
+      animation-duration: 12s;
+      animation-delay: 0s;
+      width: 30px;
+      height: 30px;
+    }
+
+    .leaf:nth-child(2) {
+      left: 47%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+    .leaf:nth-child(3) {
+      left: 73%;
+      animation-duration: 11s;
+      animation-delay: 5s;
+      width: 26px;
+      height: 26px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255 255 255 / 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 4px 18px rgb(41 173 56 / 0.25);
+      z-index: 10;
+      user-select: none;
+    }
+
+    .navbar-title {
+      font-weight: 900;
+      font-size: 2rem;
+      color: #1b4600;
+      letter-spacing: 2px;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      user-select: none;
+      cursor: default;
+    }
+
+    @keyframes glowPulse {
+      0%,
+      100% {
+        text-shadow: 0 0 18px #2f6b00, 0 0 36px #73b229;
+      }
+
+      50% {
+        text-shadow: 0 0 27px #52a31f, 0 0 45px #bbe137;
+      }
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 1.4rem;
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #1c4512;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      transition: background-color 0.28s, color 0.28s, box-shadow 0.28s;
+      white-space: nowrap;
+    }
+
+    .navbar-links a:hover,
+    .navbar-links a:focus {
+      background: linear-gradient(135deg, #329931, #61be37);
+      color: white;
+      box-shadow: 0 8px 12px rgb(41 173 56 / 0.4);
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 5;
+      background: rgba(255 255 255 / 0.15);
+      border-radius: 30px;
+      max-width: 420px;
+      margin: 9rem auto 7rem auto;
+      padding: 3rem 3.2rem 3.2rem 3.2rem;
+      box-shadow:
+        inset 0 0 30px rgb(255 255 255 / 0.3),
+        0 8px 25px rgb(41 173 56 / 0.18);
+      backdrop-filter: saturate(180%) blur(20px);
+      animation: fadeInBox 1.2s ease forwards;
+      color: #f0f5f0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes fadeInBox {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: 1.1px;
+      text-shadow: 0 0 8px #255f00;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #d5e8b7;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 4px #2a4612;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      margin: 0.55rem 0 1.15rem 0;
+      border-radius: 16px;
+      background: rgba(255 255 255 / 0.4);
+      border: 1.5px solid #aad083;
+      box-shadow:
+        inset 2px 2px 4px 0 rgba(255 255 255 / 0.7),
+        inset -1px -1px 1px 1px rgba(0 0 0 / 0.15);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #2d3e16;
+      transition: border 0.35s, background 0.35s;
+      outline-offset: 3px;
+    }
+
+    input[type="email"]:focus {
+      background: rgba(255 255 255 / 0.6);
+      border-color: #71bc24;
+      box-shadow:
+        0 0 6px 1.8px #95cd3b,
+        inset 2px 2px 4px 0 rgba(255 255 255 / 0.8);
+      color: #1e350d;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 26px;
+      border: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(45deg, #5f9610 0%, #a8d232 100%);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(164, 226, 102, 0.8);
+      transition: transform 0.2s, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: scale(1.07);
+      box-shadow: 0 7px 30px rgba(164, 226, 102, 1);
+      outline: none;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #bbe07a;
+      text-decoration: underline;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus {
+      color: #d8edb0;
+      outline: none;
+    }
+
+    footer.footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      background: rgba(31, 78, 0, 0.85);
+      backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 -4px 22px rgba(41, 173, 56, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      padding: 1.3rem 2rem;
+      font-size: 1rem;
+      line-height: 1.2;
+      color: #cceb8a;
+      font-weight: 600;
+      user-select: none;
+      z-index: 10;
+      align-items: center;
+      animation: glowPulse 3.6s ease-in-out infinite;
+    }
+
+    .footer-section {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .footer-section.social a {
+      color: #b2dd6a;
+      font-size: 1.36rem;
+      margin: 0 0.35rem;
+      transition: color 0.38s, transform 0.3s ease;
+    }
+
+    .footer-section.social a:hover {
+      color: #ffffff;
+      transform: scale(1.3) rotate(10deg);
+      filter: drop-shadow(0 0 5px #a2d13f);
+    }
+
+    .footer-section a {
+      color: #c8ea97;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 0.35rem;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #f1fdb3;
+      text-shadow: 0 0 3px #b4e054;
+      text-decoration: underline;
+    }
+
+    .footer-section .copyright {
+      font-weight: 700;
+      letter-spacing: 0.54px;
+      user-select: none;
+      color: #bed86f;
+    }
+
+    @keyframes glowPulse {
+      0%,
+      100% {
+        box-shadow: 0 0 12px 6px rgba(41, 173, 56, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 0 14px 9px rgba(74, 192, 42, 0.8);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        width: 92vw;
+        padding: 2rem 2rem 2.4rem 2rem;
+        margin-top: 7rem;
+      }
+
+      .navbar-links {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 1rem 1.4rem 1rem;
+      }
+
+      .navbar-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      .navbar-links a {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="navbar-title">SafaiSathi</div>
+    <div class="navbar-links" role="menu">
+      <a href="#" role="menuitem" tabindex="0">Home</a>
+      <a href="#" role="menuitem" tabindex="0">About Us</a>
+      <a href="#" role="menuitem" tabindex="0">Blog/News</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container" role="main" aria-labelledby="forgot-password-title">
+      <h1 id="forgot-password-title" class="title">Forgot Password</h1>
+      <p class="subtitle">Enter your email address below to receive a password reset link.</p>
+
+      <form id="forgotPasswordForm" aria-describedby="forgot-desc">
+        <input type="email" placeholder="Your Email" autocomplete="email" required aria-label="Email Address" />
+        <button type="submit" class="btn" aria-label="Send Reset Link">Send Reset Link</button>
+      </form>
+
+      <a href="index.html" class="back-link" aria-label="Back to Login">Back to Login</a>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-section social" aria-label="Contact us on social media">
+      <span>Contact Us:</span>
+      <a href="https://instagram.com/yourhandle" target="_blank" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://twitter.com/yourhandle" target="_blank" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+      <a href="https://facebook.com/yourhandle" target="_blank" title="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+      <a href="mailto:your@email.com" target="_blank" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </div>
+    <div class="footer-section copyright">&copy; 2025 SafaiSathi. All Rights Reserved.</div>
+    <div class="footer-section">
+      <a href="#" aria-label="Privacy Policy">Privacy Policy</a>
+      <a href="#" aria-label="Terms of Service">Terms of Service</a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

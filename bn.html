@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Blogs & News — SafaiSathi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Base and reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: url('Images/BG1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #cafc6c;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(30, 90, 0, 0.55);
+      z-index: -1;
+    }
+
+    .floating-leaves {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: -50px;
+      width: 36px;
+      height: 36px;
+      background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 1px rgba(0, 100, 0, 0.4));
+    }
+
+    .leaf:nth-child(1) {
+      left: 14%;
+      animation-duration: 12s;
+    }
+
+    .leaf:nth-child(2) {
+      left: 47%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+    .leaf:nth-child(3) {
+      left: 73%;
+      animation-duration: 11s;
+      animation-delay: 5s;
+      width: 26px;
+      height: 26px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    main.container {
+      max-width: 1040px;
+      margin: 5rem auto 3rem auto;
+      background: rgba(0, 40, 0, 0.75);
+      border-radius: 28px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 15px 30px 5px rgba(15, 60, 0, 0.5);
+      backdrop-filter: saturate(150%) blur(28px);
+      user-select: none;
+      animation: fadeInContent 1.8s ease forwards;
+      position: relative;
+    }
+
+    @keyframes fadeInContent {
+      0% {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1.page-title {
+      font-weight: 900;
+      font-size: 3.6rem;
+      color: #cafc6c;
+      letter-spacing: 5px;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 0 25px #b7ef46, 0 0 45px #d1ff6a;
+      user-select: text;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.8rem;
+    }
+
+    article.blog-post {
+      background: #093300cc;
+      border-radius: 24px;
+      box-shadow: 0 8px 25px rgba(28, 90, 4, 0.8);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      color: #e9fbcf;
+    }
+
+    article.blog-post:hover {
+      box-shadow: 0 15px 50px rgba(62, 135, 14, 0.95);
+    }
+
+    article.blog-post img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    article.blog-post:hover img {
+      transform: scale(1.07);
+    }
+
+    .post-content {
+      padding: 1rem 1.4rem 1.8rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .post-content h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      color: #dfff98;
+      text-shadow: 0 0 12px #aadb4f;
+      line-height: 1.18;
+    }
+
+    .post-content p {
+      font-size: 1.1rem;
+      color: #d8ffaf;
+      flex-grow: 1;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      user-select: text;
+    }
+
+    .post-content a.read-more {
+      align-self: flex-start;
+      font-weight: 700;
+      color: #87cb20;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .post-content a.read-more:hover,
+    .post-content a.read-more:focus {
+      color: #d9ff66;
+      border-color: #d9ff66;
+      outline: none;
+    }
+
+    /* Back to Home button */
+    .back-home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: linear-gradient(45deg, #8cd820 0%, #bbe237 100%);
+      color: #1c3305;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: none;
+      padding: 0.75rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 6px 30px rgba(155, 237, 44, 0.85);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+      outline: none;
+      z-index: 2000;
+    }
+
+    .back-home-btn:hover,
+    .back-home-btn:focus {
+      background: linear-gradient(45deg, #a3f62c 0%, #d4ff62 100%);
+      box-shadow: 0 10px 40px rgba(123, 210, 12, 1);
+      transform: scale(1.1);
+      outline: none;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 35px 15px rgba(154, 237, 45, 0.75);
+      }
+
+      100% {
+        box-shadow: 0 0 20px 8px rgba(154, 237, 45, 0.4);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      article.blog-post img {
+        height: 160px;
+      }
+    }
+
+    @media (max-width: 400px) {
+
+      h1.page-title {
+        font-size: 2.8rem;
+      }
+
+      .post-content h2 {
+        font-size: 1.4rem;
+      }
+
+      .back-home-btn {
+        font-size: 1rem;
+        padding: 0.65rem 1.8rem;
+        bottom: 20px;
+        left: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="floating-leaves" aria-hidden="true">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+
+  <main class="container" role="main" aria-label="SafaiSathi blogs and news">
+    <h1 class="page-title">Latest Blogs &amp; News</h1>
+
+    <section class="articles">
+      <article class="blog-post" tabindex="0" aria-label="Blog about plastic waste crisis">
+        <img src="Images/pp.jpg" alt="Plastic pollution in ocean" />
+        <div class="post-content">
+          <h2>Plastic Waste Crisis in Urban Areas</h2>
+          <p>Discover the rising problem of plastic pollution in urban environments and community efforts tackling it.</p>
+          <a href="#" class="read-more" aria-label="Read more about plastic waste crisis">Read More</a>
+        </div>
+      </article>
+
+      <article class="blog-post" tabindex="0" aria-label="News about community cleanup">
+        <img src="Images/4.jpg" alt="Community cleanup event" />
+        <div class="post-content">
+          <h2>Community Cleanup Drives Making Impact</h2>
+          <p>How neighborhoods unite in cleanup events bringing positive change to their local environments.</p>
+          <a href="#" class="read-more" aria-label="Read more about community cleanup">Read More</a>
+        </div>
+      </article>
+
+      <article class="blog-post" tabindex="0" aria-label="Blog about waste segregation">
+        <img src="Images/ws2.jpg" alt="Waste segregation bins" />
+        <div class="post-content">
+          <h2>Why Waste Segregation Matters</h2>
+          <p>Learn the benefits of separating waste streams at the source to improve recycling efficiency.</p>
+          <a href="#" class="read-more" aria-label="Read more about waste segregation">Read More</a>
+        </div>
+      </article>
+
+      <article class="blog-post" tabindex="0" aria-label="News about latest waste management tech">
+        <img src="Images/wm.jpg" alt="Waste management technology" />
+        <div class="post-content">
+          <h2>Latest Technology in Waste Management</h2>
+          <p>An update on innovative tech solutions revolutionizing waste processing and sustainability.</p>
+          <a href="#" class="read-more" aria-label="Read more about waste management technology">Read More</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <button class="back-home-btn" aria-label="Back to Home" onclick="window.location.href='home.html'">Back to Home</button>
+
+</body>
+
+</html>
+
